@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const activitiesGrid = document.getElementById('activities-grid');
+  const activitiesList = document.getElementById('activities-list');
   const activitySelect = document.getElementById('activity');
   const signupForm = document.getElementById('signup-form');
   const messageDiv = document.getElementById('message');
@@ -10,14 +10,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch('/activities');
       const activities = await response.json();
 
-      // Clear existing activities grid
-      activitiesGrid.innerHTML = '';
+      // Clear existing activities list
+      activitiesList.innerHTML = '';
       activitySelect.innerHTML = '';
 
-      // Populate activities grid
+      // Populate activities list
       Object.entries(activities).forEach(([name, details]) => {
         const card = createActivityCard(name, details);
-        activitiesGrid.appendChild(card);
+        activitiesList.appendChild(card);
 
         // Add option to select dropdown
         const option = document.createElement('option');
